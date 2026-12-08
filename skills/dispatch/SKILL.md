@@ -5,41 +5,39 @@ description: Send one unit of work to a seat with a complete brief, record it on
 
 # Dispatch
 
-Who gets the work and how briefs are delivered are in the `teamchat:coordinator` skill, sections 1
-and 2. This skill is the brief template and the receipt check.
+This skill is the procedure only. The rules live in the coordination repository (paths from its
+root): `CLAUDE/coordination/dispatch-and-briefs.md` (who gets the work, what every brief carries,
+when a unit is done), `CLAUDE/coordination/seat-board-and-liveness.md` (acks and chasing), and
+`CLAUDE/COORDINATION.md` (the seats, and the team's verbatim brief block). Read them first; where
+this skill and they differ, they win.
 
 ## Pick the seat
 
-- A seat that owns the repository gets every unit in it. A sub-agent of yours only for work no seat
-  owns (research, a fact-check, a review, a digest draft).
-- Check the seat can do it: what its permissions deny and what it can reach. If it cannot, pick
-  another seat or reshape the unit.
-- One unit per brief, one branch per unit. Several things for one seat go in one brief.
+Read `CLAUDE/COORDINATION.md`'s seat table and `BOARD.md`, then pick the seat by the rules in
+`dispatch-and-briefs.md`.
 
-## The brief
+## Write the brief
 
-Fill every line; a brief missing one is not sent.
+Fill every line:
 
 ```text
 Tracking: <plan and task, or full issue URL>
 Acceptance: <the one thing you will check, in one line>
-Rules: <the team's verbatim brief block from COORDINATION.md>
-Report: full report to <committed file path>; reply with the commit and verdicts, under 1,500 characters.
-Clean up your own branches as part of done.
-When you run out of work, tell me `idle, ready`.
+Rules: <the verbatim brief block from CLAUDE/COORDINATION.md>
+Report: <where the full report goes>; <the short reply wanted>
 ```
 
 ## Send it
 
-- Short: `teamchat say --to <seat>` with the brief on stdin.
-- Long: commit and push the brief first, then `teamchat ping fetch <ref> --to <seat>`.
-- Write the send id on the seat's board row at once, Receipt `none`, Next check ten minutes out.
-- Journal the dispatch: seat, unit, send id.
+1. Short: `teamchat say --to <seat>` with the brief on stdin. Long: commit and push the brief
+   first, then `teamchat ping fetch <ref> --to <seat>`.
+2. Write the send's event id on the seat's `BOARD.md` row at once, with its next check.
+3. Journal the dispatch with `CLAUDE/Plan/mkplan.bash --journal`.
 
 ## Check it arrived
 
-1. `teamchat status '<id>'`: the receipt. `none` after ten minutes is handled by the `seat-board`
-   skill (resend once by the other route).
-2. The ack: the seat replies `ack`, later `done` with its commit. No ack after ten minutes: chase
-   once, by name.
-3. On `done`, check the result with one cheap read (the commit, the file) before the row says done.
+1. `teamchat status '<event-id>'` (the `seat-board` skill says which id and what the states mean).
+2. Watch for the seat's ack, then its `done` with a commit. Chase as `seat-board-and-liveness.md`
+   says.
+3. On `done`, check the four things `dispatch-and-briefs.md` ("Done") names before the row says
+   done.

@@ -3,7 +3,9 @@
 Short, procedural skills for the coordinator of a teamchat team. They turn the coordinator rules
 into steps a coordinator runs the same way every time, so a seat's silence, an unread brief or an
 idle seat cannot go unnoticed. They build on the `teamchat:coordinator` skill (shipped with
-teamchat), which holds the rules; these skills hold the procedures and never restate it.
+teamchat). The rules live only there and in the coordination repository's own files, which come
+from the template: `CLAUDE.md`, `CLAUDE/COORDINATION.md` and `CLAUDE/coordination/*.md`. Each
+skill holds procedure only, points at those files by path, and never restates them.
 
 Every team coordination repository (made from the `tc-skeleton-coordination` template) pulls this
 plugin in, so all teams run the same procedures and get each improvement by updating.

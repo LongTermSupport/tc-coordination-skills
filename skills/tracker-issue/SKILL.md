@@ -5,9 +5,12 @@ description: Open and maintain the GitHub tracker issue for the team's current w
 
 # Tracker issue
 
-A work batch (one coordination plan, `work-batch-N`) has exactly one tracker the human can follow.
-Where the team uses an issue for it, this is the procedure. The questions-room `Tracker:` thread
-form is in the `teamchat:coordinator` skill, section 3.
+This skill is the procedure only. That each batch has one tracker, and where it is linked, are
+rules in the coordination repository's `CLAUDE/coordination/planning-and-journalling.md` ("Work
+batches"); link and naming rules are in `CLAUDE/coordination/human-surface.md` ("Writing") and
+`CLAUDE/coordination/authority-and-security.md`; the team's tracker choice is in
+`CLAUDE/COORDINATION.md`. The questions-room `Tracker:` thread form is the `teamchat:coordinator`
+skill, section 3. Read them first; where this skill and they differ, they win.
 
 ## Open it
 
@@ -27,14 +30,6 @@ When the batch opens:
    ```
 
 3. Put the issue's link on the plan's first line and in the human's `Tracker:` thread.
-
-## Rules for the body
-
-- **Links only.** Every item is a link to where the work is tracked: the issue or pull request by
-  its full URL. No prose status, no logs, no pasted output. Detail lives behind the link.
-- One checkbox per unit. The unit's text is plain words, no internal ids.
-- An issue or PR in another repository is linked as `[repo#N](<full URL>)`, never a bare `#N`.
-- No secrets, and in a public repository no names the team keeps private.
 
 ## Update it
 
