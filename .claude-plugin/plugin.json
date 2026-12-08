@@ -1,0 +1,11 @@
+{
+  "name": "tc-coordination",
+  "displayName": "Team coordination skills",
+  "version": "0.1.0",
+  "description": "Procedural skills for a team coordinator: keep the seat board, dispatch a brief, keep the batch tracker issue, write the status digest, and run the checkpoint sweep. Builds on the teamchat:coordinator skill.",
+  "author": {
+    "name": "LongTermSupport"
+  },
+  "repository": "https://github.com/LongTermSupport/tc-coordination-skills",
+  "keywords": ["teamchat", "coordination", "coordinator", "seat-board", "checkpoint"]
+}
