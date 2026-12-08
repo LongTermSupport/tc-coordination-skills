@@ -20,6 +20,12 @@ defines them; write a send's receipt state beside its id in the "Sent" column.
 `teamchat help status` defines the receipt record and its states (`none`, `delivered`, `held`,
 `bounced`, `recorded`).
 
+**Needs teamchat v0.1.0 or later** (lts-agentic-teamchat). Check first: `teamchat help status`
+must show `teamchat status [<event-id>] [--all-open]`. An older kit takes no argument and exits
+64; ask the seat that installs the kit to upgrade it. Until then, the only receipt signal is the
+STATUS section of your next delivery, and a seat whose kit posts no receipts never shows one: a
+silent seat can only be asked.
+
 - One send: `teamchat status '<event-id>'`, where the id is the send's Matrix event id (`$` and
   43 characters) as the send printed it. Anything else is refused as a usage error (exit 64).
 - Every send not yet settled: `teamchat status --all-open`.
