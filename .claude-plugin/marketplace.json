@@ -9,7 +9,7 @@
       "name": "tc-coordination",
       "displayName": "Team coordination skills",
       "description": "Seat board, dispatch, tracker issue, digest and checkpoint procedures for a team coordinator.",
-      "version": "0.1.2",
+      "version": "0.1.3",
       "source": "./",
       "keywords": ["teamchat", "coordination", "coordinator", "seat-board", "checkpoint"]
     }
