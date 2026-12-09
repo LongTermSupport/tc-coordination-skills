@@ -23,8 +23,8 @@ human message and every resume.
 
 ## Install in a coordination repository
 
-The repository is private, so the machine needs git access to it over GitHub (the same access
-that clones the coordination repository). From the coordination repository's root:
+The repository is public, so any machine that can reach GitHub can install it; no GitHub
+credential is needed. From the coordination repository's root:
 
 ```bash
 claude plugin marketplace add LongTermSupport/tc-coordination-skills --scope project
